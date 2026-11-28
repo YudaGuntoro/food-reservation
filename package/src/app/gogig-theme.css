@@ -1,0 +1,36 @@
+:root { --orange:#ffa300; --orange-dark:#e68300; --ink:#ffd38a; --muted:#f1bd88; --cream:#8f2d31; --line:#bd5c46; }
+body { background:#982f34; color:#ffd38a; }
+.header { background:#8e292e; color:#ffd38a; border-top:6px solid #ffa300; border-bottom:1px solid #c15b40; }
+.header .brand, .header nav, .header .brand-tagline { color:#ffd38a; }
+.header .brand-mark { background:#ffa300; color:#7c2026; }
+.header .search, .header .search:focus-within { background:#752328; border-color:#c15b40; color:#ffd38a; }
+.header .search input, .header .search input::placeholder { color:#f4c38e; }
+.header .search button, .cart-button, .cart-button.has-items, .contact-badge { background:#a83b32; color:#ffbb48; border-color:#dc7941; }
+.catering-favorites, .featured-menu, .menu-section, .family-gallery, .ordering-section, .sharing-section, .store-location, .payment-status-section { background:#982f34; color:#ffd38a; border-color:#b95141; }
+.featured-menu, .family-gallery, .sharing-section { background:#88292e; }
+.catering-favorites h2, .featured-heading h2, .menu-section .section-heading h2, .family-gallery h2, .ordering-section h2, .sharing-section h2, .store-location h2 { color:#ffc36a; }
+.catering-favorites :is(p, .favorite-title, .favorite-description), .featured-menu :is(p,h3,.featured-eyebrow,.featured-panel-heading > span), .menu-section :is(p,h3,.eyebrow,.menu-note,.result-count), .family-gallery :is(p,h3), .ordering-section :is(p,h3), .sharing-section :is(p,h3), .store-location :is(p,h3) { color:#ffcf98; }
+.featured-tabs button, .menu-section .tabs button, .ordering-switch button { color:#ffd38a; }
+.menu-section .tabs button, .ordering-switch, .ordering-number { background:#7b2429; border-color:#c25b40; }
+.menu-section .tabs button.active, .ordering-switch button[aria-pressed='true'] { background:#ffa300; border-color:#ffa300; color:#682020; }
+.product-card, .menu-section .product-card, .featured-card, .sharing-card, .location-visual { background:#7d262b; border-color:#c35e45; color:#ffd38a; }
+.product-card :is(h3,p,span), .featured-card :is(h3,p,span) { color:#ffd38a; }
+.menu-section .product-badge, .featured-menu .product-badge { background:#f9a500; color:#682020; }
+.footer { background:#631c22; border-top:2px solid #ffa300; }
+.footer-feedback { background:#902b2d; border-color:#cb6945; }
+input, select, textarea { background-color:#742228; color:#ffd38a; border-color:#c15b40; }
+input::placeholder, textarea::placeholder { color:#e5a987; }
+.hero { background:#982f34; }
+.modal, .drawer, .sandbox-checkout, .payment-summary, .food-datepicker .flatpickr-calendar { background:#80262c; color:#ffd38a; border-color:#c15b40; }
+.modal :is(h2,h3,p,label), .drawer :is(h2,h3,p,label) { color:#ffd38a; }
+.modal :is(input,textarea,select), .drawer :is(input,textarea,select) { background:#6d2025; color:#ffd38a; border-color:#bf6148; }
+.header .category-menu, .header .mobile-nav, .header .nav-dropdown, .featured-photo-hint { background:#762228; color:#ffd38a; border-color:#c15b40; }
+.hero-slider button, .hero-slider .hero-dots { background-color:#7a2429; color:#ffbb48; }
+/* Aksen organik oranye terinspirasi materi visual Gogiggrill. */
+body { background-image: radial-gradient(ellipse 260px 180px at -75px 780px, #f7a000 0 65%, transparent 66%), radial-gradient(ellipse 240px 170px at calc(100% + 80px) 1650px, #e98600 0 64%, transparent 65%); background-repeat:no-repeat; }
+.catering-favorites, .featured-menu, .menu-section, .family-gallery, .ordering-section, .sharing-section, .store-location { position:relative; overflow:hidden; }
+.catering-favorites::before, .menu-section::before, .ordering-section::before { content:""; position:absolute; pointer-events:none; width:210px; height:160px; top:-90px; right:-65px; background:#f5a000; border-radius:42% 58% 55% 45% / 55% 40% 60% 45%; transform:rotate(-18deg); opacity:.85; }
+.featured-menu::after, .family-gallery::after, .sharing-section::after { content:""; position:absolute; pointer-events:none; width:155px; height:155px; bottom:-105px; left:-40px; border:20px solid #ed8c00; border-radius:50%; opacity:.55; }
+.catering-favorites > .container, .featured-menu > .container, .menu-section > .container, .family-gallery > .container, .ordering-section > .container, .sharing-section > .container, .store-location > .container { position:relative; z-index:1; }
+@media (max-width:600px) { .catering-favorites::before, .menu-section::before, .ordering-section::before { width:120px; height:100px; top:-70px; right:-40px; } }
+.catering-favorites h2{font-family:'Outfit',Arial,sans-serif;font-weight:900;letter-spacing:.03em;font-size:30px;line-height:1.15;text-transform:uppercase;color:#ffd394}.catering-favorites h2 .favorites-keyword{font-family:'Satisfy',cursive;font-weight:400;text-transform:none;letter-spacing:0;color:#ffa300;font-size:32px;display:block;line-height:1}

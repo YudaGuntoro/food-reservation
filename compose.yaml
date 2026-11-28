@@ -1,0 +1,29 @@
+name: food-reservation
+
+services:
+  grill:
+    build:
+      context: ./package
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_STORE_WHATSAPP: ${NEXT_PUBLIC_STORE_WHATSAPP:-6289680801087}
+        NEXT_PUBLIC_STORE_INSTAGRAM: ${NEXT_PUBLIC_STORE_INSTAGRAM:-gogiggrill}
+        NEXT_PUBLIC_STORE_TIKTOK: ${NEXT_PUBLIC_STORE_TIKTOK:-}
+        NEXT_PUBLIC_STORE_EMAIL: ${NEXT_PUBLIC_STORE_EMAIL:-}
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:${GRILL_PORT:-3102}:3000"
+    environment:
+      MIDTRANS_SERVER_KEY: ${MIDTRANS_SERVER_KEY:-}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      start_period: 40s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
