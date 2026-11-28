@@ -87,9 +87,6 @@ export default function Storefront({ children, activePage = "#", showReservation
   const [orderSummary, setOrderSummary] = useState("");
   const [inquirySummary, setInquirySummary] = useState("");
   const [copied, setCopied] = useState(false);
-  const [paymentBusy, setPaymentBusy] = useState(false);
-  const [paymentError, setPaymentError] = useState("");
-  const paymentInFlight = useRef(false);
   const [paidReceipt, setPaidReceipt] = useState<PaidReceipt | null>(null);
   const handledPayments = useRef(new Set<string>());
 
@@ -239,30 +236,6 @@ export default function Storefront({ children, activePage = "#", showReservation
     event.preventDefault();
     if (!cartLines.length) return;
     const data = new FormData(event.currentTarget);
-    const submitter = (event.nativeEvent as SubmitEvent).submitter;
-    if (submitter instanceof HTMLButtonElement && submitter.value === "sandbox") {
-      if (paymentInFlight.current) return;
-      paymentInFlight.current = true;
-      setPaymentBusy(true);
-      setPaymentError("");
-      try {
-        const response = await fetch("/api/payments/sandbox", {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ items: cart, name: data.get("name"), date: data.get("date"), address: data.get("address"), notes: data.get("notes") }),
-        });
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error || "Pembayaran sandbox belum dapat dimulai.");
-        const target = new URL(result.redirectUrl);
-        if (target.origin !== "https://app.sandbox.midtrans.com" || !target.pathname.startsWith("/snap/")) throw new Error("Tautan pembayaran tidak valid.");
-        window.location.assign(target.href);
-      } catch (error) {
-        setPaymentError(error instanceof Error ? error.message : "Pembayaran sandbox belum dapat dimulai.");
-      } finally {
-        paymentInFlight.current = false;
-        setPaymentBusy(false);
-      }
-      return;
-    }
     const summary = `Halo Gogiggrill, saya ingin menanyakan pesanan:\n\n${cartLines.map((i) => `${i.quantity} × ${i.product.name} — ${rupiah(i.quantity * i.product.price)}`).join("\n")}\n\nSubtotal menu: ${rupiah(total)}\nNama: ${String(data.get("name")).trim()}\nTanggal pengiriman: ${data.get("date")}\nJam pengiriman: ${data.get("deliveryTime")} WIB\nAlamat pengiriman: ${String(data.get("address")).trim()}\nCatatan: ${String(data.get("notes") || "-").trim()}\n\nMohon konfirmasi ketersediaan, ongkir, dan total akhir. Harga katalog masih contoh.`;
     setOrderSummary(summary);
     setCopied(false);
@@ -632,21 +605,14 @@ export default function Storefront({ children, activePage = "#", showReservation
                       rows={2}
                     />
                   </label>
-                  <button className="button primary full-width" type="submit" disabled={paymentBusy}>
+                  <button className="button primary full-width" type="submit">
                     Siapkan ringkasan pesanan <Icon name="arrow" size={18} />
                   </button>
                   <p className="small-note">
                     Langkah ini belum mengirim pesanan atau melakukan
                     pembayaran.
                   </p>
-                  <div className="sandbox-checkout">
-                    <span className="sandbox-label">MIDTRANS SANDBOX</span>
-                    <h4>Coba alur pembayaran</h4>
-                    <p>Simulasi subtotal menu tanpa uang asli. Belum termasuk ongkir dan belum membuat pesanan catering.</p>
-                    {paymentError && <p className="sandbox-error" role="alert">{paymentError}</p>}
-                    <button className="button secondary full-width" type="submit" name="payment" value="sandbox" disabled={paymentBusy}>{paymentBusy ? "Menyiapkan pembayaran…" : "Coba bayar di Sandbox"}<Icon name="arrow" size={18} /></button>
-                    <a href="/pembayaran" className="text-link">Lihat status uji pembayaran terakhir</a>
-                  </div>
+
                 </form>
               )}
             </div>

@@ -29,7 +29,7 @@ docker compose ps
 
 Secara default aplikasi hanya dibuka pada `127.0.0.1:3102`; arahkan reverse proxy domain `grill.nusakaryadigital.com` ke port tersebut, lalu siapkan DNS dan sertifikat HTTPS. Ubah `GRILL_PORT` bila port sudah digunakan. Mengubah konfigurasi di repository tidak otomatis membuat DNS atau melakukan deployment.
 
-Nomor WhatsApp dan akun Instagram dikonfigurasi melalui `NEXT_PUBLIC_STORE_*` saat build. Rebuild setelah mengubahnya. Midtrans tersedia hanya sebagai simulasi sandbox dan memerlukan `MIDTRANS_SERVER_KEY` sandbox pada runtime; kosongkan jika tidak digunakan. Jangan commit rahasia atau file `.env`.
+Nomor WhatsApp dan akun Instagram dikonfigurasi melalui `NEXT_PUBLIC_STORE_*` saat build. Rebuild setelah mengubahnya. Payment gateway belum diaktifkan; pembayaran dikonfirmasi bersama admin. Jangan commit rahasia atau file `.env`.
 
 ## Catatan konten dan pesanan
 
