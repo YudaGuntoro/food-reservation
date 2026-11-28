@@ -472,7 +472,7 @@ export default function Storefront({ children, activePage = "#", showReservation
       </div>
 
       {selected && (
-        <Modal title="Kenali menunya" onClose={() => setSelected(null)}>
+        <Modal title="Detail paket" className="product-detail-modal" onClose={() => setSelected(null)}>
           <div className="detail-photo">
             <FoodImage image={selected.image} alt={selected.name} />
           </div>
@@ -483,6 +483,7 @@ export default function Storefront({ children, activePage = "#", showReservation
             <h3>{selected.name}</h3>
             <p>{selected.description}</p>
             <div className="detail-price">
+              <span className="detail-price-label">Harga paket</span>
               <strong>{rupiah(selected.price)}</strong>
               {selected.originalPrice && (
                 <del>{rupiah(selected.originalPrice)}</del>
