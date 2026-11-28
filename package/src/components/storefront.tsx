@@ -220,9 +220,8 @@ export default function Storefront({ children, activePage = "#", showReservation
     document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" });
   }
   function openInquiry() {
-    setInquirySummary("");
-    setCopied(false);
-    setInquiryOpen(true);
+    setMobileMenu(false);
+    router.push("/reservasi");
   }
   async function copy(text: string) {
     try {
